@@ -1,0 +1,13 @@
+# Read about fixtures at http://api.rubyonrails.org/classes/ActiveRecord/Fixtures.html
+
+one:
+  uid: MyString
+  note: MyString
+  lat: 9.99
+  lng: 9.99
+
+two:
+  uid: MyString
+  note: MyString
+  lat: 9.99
+  lng: 9.99
