@@ -1,5 +1,4 @@
 JsonServer2::Application.routes.draw do
-
   get "user_locations/new"
   get 'user_locations/test'
   get 'user_locations/destroy'
