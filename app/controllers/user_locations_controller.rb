@@ -52,21 +52,12 @@ class UserLocationsController < ApplicationController
   def create
     @userlocation = UserLocation.new(params[:user_location])
     if @userlocation.save
-      # redirect_to(:action => 'show', :id => @userlocation.id)
-      render :json => @userlocation
+      respond_with(@userlocation)
     end
   end
 
   def new
     @userlocation = UserLocation.new
-  end
-
-  def test
-    @userlocation = UserLocation.new(params[:user_location])
-    if @userlocation.save
-      # redirect_to(:action => 'show', :id => @userlocation.id)
-      render :json => @userlocation.id;
-    end
   end
 
   def show
