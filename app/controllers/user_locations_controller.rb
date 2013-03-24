@@ -1,5 +1,8 @@
 class UserLocationsController < ApplicationController
-  respond_to :json
+  # so that respond_with knows which formats are
+  # allowed in each of the individual actions
+  respond_to :html, :json
+  
   def index
     # Issue #2 - github.
     # This group by query works against sqlite and mysql but does not work on postgresql. Fetches the most recent update for
@@ -38,13 +41,19 @@ class UserLocationsController < ApplicationController
 
     # Requires further investigation. Distinct clause in my opinion should do the job but this does not work.
     # @userlocations = UserLocation.select("DISTINCT uid, lat, lng, created_at").order("uid").order("created_at desc")
-    respond_with({userlocations: @userlocations}.as_json)
+    
+    # respond with a dictionary of userlocation objects with key: userlocations
+    # respond_with({userlocations: @userlocations}.as_json)
+    
+    # repond with an array of userlocations obkjects.
+    respond_with(@userlocations)
   end
 
   def create
     @userlocation = UserLocation.new(params[:user_location])
     if @userlocation.save
-      redirect_to(:action => 'show', :id => @userlocation.id)
+      # redirect_to(:action => 'show', :id => @userlocation.id)
+      render :json => @userlocation
     end
   end
 
@@ -55,7 +64,8 @@ class UserLocationsController < ApplicationController
   def test
     @userlocation = UserLocation.new(params[:user_location])
     if @userlocation.save
-      redirect_to(:action => 'show', :id => @userlocation.id)
+      # redirect_to(:action => 'show', :id => @userlocation.id)
+      render :json => @userlocation.id;
     end
   end
 

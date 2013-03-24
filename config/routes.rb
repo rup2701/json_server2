@@ -1,7 +1,7 @@
 JsonServer2::Application.routes.draw do
-  get "user_locations/new"
-  get 'user_locations/test'
-  get 'user_locations/destroy'
+  # get "user_locations/new"
+  # get 'user_locations/test'
+  # get 'user_locations/destroy'
   resources :user_locations
 
   # The priority is based upon order of creation:
