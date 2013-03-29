@@ -6,6 +6,16 @@ class CreateUserLocations < ActiveRecord::Migration
       t.decimal :lat
       t.decimal :lng
 
+      t.integer :accuracy
+      t.decimal :speed
+      t.integer :altitude
+      t.string :heading
+      t.integer :num_updates
+      t.boolean :significant_update
+      t.boolean :standard_update
+      
+      t.decimal :battery_lvl
+      
       t.timestamps
     end
   end

@@ -18,8 +18,16 @@ ActiveRecord::Schema.define(:version => 20130322150548) do
     t.string   "note"
     t.decimal  "lat"
     t.decimal  "lng"
-    t.datetime "created_at", :null => false
-    t.datetime "updated_at", :null => false
+    t.integer  "accuracy"
+    t.decimal  "speed"
+    t.integer  "altitude"
+    t.string   "heading"
+    t.integer  "num_updates"
+    t.boolean  "significant_update"
+    t.boolean  "standard_update"
+    t.decimal  "battery_lvl"
+    t.datetime "created_at",         :null => false
+    t.datetime "updated_at",         :null => false
   end
 
 end

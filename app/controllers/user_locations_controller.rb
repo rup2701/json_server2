@@ -45,7 +45,7 @@ class UserLocationsController < ApplicationController
     # respond with a dictionary of userlocation objects with key: userlocations
     # respond_with({userlocations: @userlocations}.as_json)
     
-    # repond with an array of userlocations obkjects.
+    # repond with an array of userlocations objects.
     respond_with(@userlocations)
   end
 
