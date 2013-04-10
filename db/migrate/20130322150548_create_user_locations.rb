@@ -12,8 +12,7 @@ class CreateUserLocations < ActiveRecord::Migration
       t.string :heading
       t.integer :num_updates
       t.boolean :significant_update
-      t.boolean :standard_update
-      
+   
       t.decimal :battery_lvl
       
       t.timestamps
