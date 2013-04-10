@@ -37,7 +37,7 @@ class UserLocationsController < ApplicationController
     #    application logic, convention)
 
     subquery = UserLocation.select("max(created_at)").group("uid")
-    @userlocations = UserLocation.select("uid, note, lat, lng, created_at, accuracy, speed, altitude, heading, num_updates, significant_update, standard_update, battery_lvl").where("created_at IN (#{subquery.to_sql})")
+    @userlocations = UserLocation.select("uid, note, lat, lng, created_at, accuracy, speed, altitude, heading, num_updates, significant_update, battery_lvl").where("created_at IN (#{subquery.to_sql})")
 
     # Requires further investigation. Distinct clause in my opinion should do the job but this does not work.
     # @userlocations = UserLocation.select("DISTINCT uid, lat, lng, created_at").order("uid").order("created_at desc")
