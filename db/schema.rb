@@ -11,7 +11,7 @@
 #
 # It's strongly recommended to check this file into your version control system.
 
-ActiveRecord::Schema.define(:version => 20130322150548) do
+ActiveRecord::Schema.define(:version => 20130411181716) do
 
   create_table "user_locations", :force => true do |t|
     t.string   "uid"
@@ -27,6 +27,7 @@ ActiveRecord::Schema.define(:version => 20130322150548) do
     t.decimal  "battery_lvl"
     t.datetime "created_at",         :null => false
     t.datetime "updated_at",         :null => false
+    t.datetime "timestamp"
   end
 
 end
