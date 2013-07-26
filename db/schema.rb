@@ -11,7 +11,25 @@
 #
 # It's strongly recommended to check this file into your version control system.
 
-ActiveRecord::Schema.define(:version => 20130411181716) do
+ActiveRecord::Schema.define(:version => 20130725225711) do
+
+  create_table "events", :force => true do |t|
+    t.integer  "user_id"
+    t.string   "event_title"
+    t.datetime "date"
+    t.string   "organizer"
+    t.string   "address"
+    t.string   "city"
+    t.string   "state"
+    t.string   "zip"
+    t.string   "event_type"
+    t.boolean  "group"
+    t.string   "distance"
+    t.datetime "created_at",  :null => false
+    t.datetime "updated_at",  :null => false
+  end
+
+  add_index "events", ["user_id", "date"], :name => "index_events_on_user_id_and_date"
 
   create_table "user_locations", :force => true do |t|
     t.string   "uid"
@@ -28,6 +46,14 @@ ActiveRecord::Schema.define(:version => 20130411181716) do
     t.datetime "created_at",         :null => false
     t.datetime "updated_at",         :null => false
     t.datetime "timestamp"
+  end
+
+  create_table "users", :force => true do |t|
+    t.string   "first_name"
+    t.string   "last_name"
+    t.string   "email"
+    t.datetime "created_at", :null => false
+    t.datetime "updated_at", :null => false
   end
 
 end
