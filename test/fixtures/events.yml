@@ -1,0 +1,25 @@
+# Read about fixtures at http://api.rubyonrails.org/classes/ActiveRecord/Fixtures.html
+
+one:
+  user_id: MyString
+  event_title: MyString
+  date: 2013-07-25 15:57:11
+  organizer: MyString
+  address: MyString
+  city: MyString
+  state: MyString
+  zip: MyString
+  event_type: MyString
+  group: false
+
+two:
+  user_id: MyString
+  event_title: MyString
+  date: 2013-07-25 15:57:11
+  organizer: MyString
+  address: MyString
+  city: MyString
+  state: MyString
+  zip: MyString
+  event_type: MyString
+  group: false
