@@ -1,0 +1,57 @@
+                                  Prefix Verb   URI Pattern                                                                             Controller#Action
+                          user_locations GET    /user_locations(.:format)                                                               user_locations#index
+                                         POST   /user_locations(.:format)                                                               user_locations#create
+                       new_user_location GET    /user_locations/new(.:format)                                                           user_locations#new
+                      edit_user_location GET    /user_locations/:id/edit(.:format)                                                      user_locations#edit
+                           user_location GET    /user_locations/:id(.:format)                                                           user_locations#show
+                                         PATCH  /user_locations/:id(.:format)                                                           user_locations#update
+                                         PUT    /user_locations/:id(.:format)                                                           user_locations#update
+                                         DELETE /user_locations/:id(.:format)                                                           user_locations#destroy
+                                   users GET    /users(.:format)                                                                        users#index
+                                         POST   /users(.:format)                                                                        users#create
+                                new_user GET    /users/new(.:format)                                                                    users#new
+                               edit_user GET    /users/:id/edit(.:format)                                                               users#edit
+                                    user GET    /users/:id(.:format)                                                                    users#show
+                                         PATCH  /users/:id(.:format)                                                                    users#update
+                                         PUT    /users/:id(.:format)                                                                    users#update
+                                         DELETE /users/:id(.:format)                                                                    users#destroy
+                             user_events GET    /users/:user_id/events(.:format)                                                        events#index
+                                         POST   /users/:user_id/events(.:format)                                                        events#create
+                          new_user_event GET    /users/:user_id/events/new(.:format)                                                    events#new
+                         edit_user_event GET    /users/:user_id/events/:id/edit(.:format)                                               events#edit
+                              user_event GET    /users/:user_id/events/:id(.:format)                                                    events#show
+                                         PATCH  /users/:user_id/events/:id(.:format)                                                    events#update
+                                         PUT    /users/:user_id/events/:id(.:format)                                                    events#update
+                                         DELETE /users/:user_id/events/:id(.:format)                                                    events#destroy
+                                         GET    /users(.:format)                                                                        users#index
+                                         POST   /users(.:format)                                                                        users#create
+                                         GET    /users/new(.:format)                                                                    users#new
+                                         GET    /users/:id/edit(.:format)                                                               users#edit
+                                         GET    /users/:id(.:format)                                                                    users#show
+                                         PATCH  /users/:id(.:format)                                                                    users#update
+                                         PUT    /users/:id(.:format)                                                                    users#update
+                                         DELETE /users/:id(.:format)                                                                    users#destroy
+    event_event_attendee_event_attendees GET    /events/:event_id/event_attendees/:event_attendee_id/event_attendees(.:format)          event_attendees#index
+                                         POST   /events/:event_id/event_attendees/:event_attendee_id/event_attendees(.:format)          event_attendees#create
+ new_event_event_attendee_event_attendee GET    /events/:event_id/event_attendees/:event_attendee_id/event_attendees/new(.:format)      event_attendees#new
+edit_event_event_attendee_event_attendee GET    /events/:event_id/event_attendees/:event_attendee_id/event_attendees/:id/edit(.:format) event_attendees#edit
+     event_event_attendee_event_attendee GET    /events/:event_id/event_attendees/:event_attendee_id/event_attendees/:id(.:format)      event_attendees#show
+                                         PATCH  /events/:event_id/event_attendees/:event_attendee_id/event_attendees/:id(.:format)      event_attendees#update
+                                         PUT    /events/:event_id/event_attendees/:event_attendee_id/event_attendees/:id(.:format)      event_attendees#update
+                                         DELETE /events/:event_id/event_attendees/:event_attendee_id/event_attendees/:id(.:format)      event_attendees#destroy
+                   event_event_attendees GET    /events/:event_id/event_attendees(.:format)                                             event_attendees#index
+                                         POST   /events/:event_id/event_attendees(.:format)                                             event_attendees#create
+                new_event_event_attendee GET    /events/:event_id/event_attendees/new(.:format)                                         event_attendees#new
+               edit_event_event_attendee GET    /events/:event_id/event_attendees/:id/edit(.:format)                                    event_attendees#edit
+                    event_event_attendee GET    /events/:event_id/event_attendees/:id(.:format)                                         event_attendees#show
+                                         PATCH  /events/:event_id/event_attendees/:id(.:format)                                         event_attendees#update
+                                         PUT    /events/:event_id/event_attendees/:id(.:format)                                         event_attendees#update
+                                         DELETE /events/:event_id/event_attendees/:id(.:format)                                         event_attendees#destroy
+                                  events GET    /events(.:format)                                                                       events#index
+                                         POST   /events(.:format)                                                                       events#create
+                               new_event GET    /events/new(.:format)                                                                   events#new
+                              edit_event GET    /events/:id/edit(.:format)                                                              events#edit
+                                   event GET    /events/:id(.:format)                                                                   events#show
+                                         PATCH  /events/:id(.:format)                                                                   events#update
+                                         PUT    /events/:id(.:format)                                                                   events#update
+                                         DELETE /events/:id(.:format)                                                                   events#destroy

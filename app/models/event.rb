@@ -19,12 +19,29 @@
 #
 
 # attr_accessible removed, refer documentation 
-#https://github.com/rails/strong_parameters
-
+# https://github.com/rails/strong_parameters
+#
 class Event < ActiveRecord::Base
   include ActiveModel::ForbiddenAttributesProtection 
   # attr_accessible :address, :city, :date, :event_title, :distance, :event_type, :group, :organizer, :state, :zip
   
   belongs_to :user
   validates :user_id, presence: true
+  
+  has_many :event_attendees, dependent: :destroy
+ 
+  
+  
+  # def all_events
+    # self.event_attendees.find_by!(user_id)
+  # end
+#   
+  def destroy_participation!(user)
+    self.event_attendees.find_by!(user_id: user.id).destroy
+  end
+  
+  def create_participation!(user)
+    self.event_attendees.create!(user_id: user.id)
+  end
+ 
 end

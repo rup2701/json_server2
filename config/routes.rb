@@ -4,7 +4,17 @@ JsonServer2::Application.routes.draw do
   # get 'user_locations/destroy'
   resources :user_locations
   resources :users
-
+  
+  resources :users do
+    resources :events do
+      resources :event_attendees
+    end
+  end
+  
+  resources :events do
+    resources :event_attendees
+  end
+  
   # The priority is based upon order of creation:
   # first created -> highest priority.
 

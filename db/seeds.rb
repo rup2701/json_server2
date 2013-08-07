@@ -14,9 +14,28 @@
 # ], :without_protection => true)
 # puts 'SETTING UP DEFAULT USER LOGIN'
 
-user = User.find(1)
-user.events.build(event_title:'Levi\'s Gran Fondo',
-                 organizer: 'Levi Leipheimer',
+rupesh = User.new(first_name: "Rupesh", 
+           last_name: "Pandey",
+           email: "rupesh2701@yahoo.com")
+rupesh.save
+           
+andy = User.new(first_name: "Andy", 
+           last_name: "Philips",
+           email: "aphilips@yahoo.com")
+andy.save
+
+fabian = User.new(first_name: "Fabian", 
+           last_name: "Cancellara",
+           email: "fabian@yahoo.com")
+fabian.save
+
+rupesh.events.destroy_all
+andy.events.destroy_all
+           
+rupesh = User.find(1)
+rupesh.events.build(event_title:'Mt. Tam - Alpine Dam',
+                 organizer: 'Rupesh Pandey',
+                 date: DateTime.parse('15th Aug 2013 09:00:00 AM'),
                  address: 'Santa Rosa City Hall',
                  city: 'Santa Rosa',
                  state: 'CA',
@@ -25,8 +44,9 @@ user.events.build(event_title:'Levi\'s Gran Fondo',
                  distance: '105 mi'
                  )
                  
-user.events.build(event_title:'Marina run',
+rupesh.events.build(event_title:'Marina run',
                  organizer: 'Rupesh Pandey',
+                 date: DateTime.parse('25th Aug 2013 09:00:00 AM'),
                  address: 'Marina Blvd',
                  city: 'San Francisco',
                  state: 'CA',
@@ -34,9 +54,21 @@ user.events.build(event_title:'Marina run',
                  event_type: 'Run',
                  distance: '5 mi'
                  )
-                 
-user.events.build(event_title:'Pt. Reyes',
+rupesh.save    
+        
+rupesh_event = rupesh.events.second
+rupesh_event.event_attendees.build(user_id: 2)
+rupesh_event.save
+         
+        
+#
+# Andy
+#
+         
+andy = User.find(2)        
+andy.events.build(event_title:'Pt. Reyes',
                  organizer: 'Andrew Philips',
+                 date: DateTime.parse('15th Aug 2013 09:00:00 AM'),
                  address: 'Sports Basement',
                  city: 'San Francisco',
                  state: 'CA',
@@ -44,3 +76,27 @@ user.events.build(event_title:'Pt. Reyes',
                  event_type: 'Cycling',
                  distance: '75 mi'
                  )
+ andy.save                
+ 
+ andys_event = andy.events.first
+ andys_event.event_attendees.build(user_id: 1)
+ andys_event.save
+ 
+ #
+ # Fabian
+ # 
+fabian = User.find(3)        
+fabian.events.build(event_title:'V12 Gran Fondo',
+                 organizer: 'Fabian Cancellara',
+                 date: DateTime.parse('15th Aug 2013 09:00:00 AM'),
+                 address: 'Marin',
+                 city: 'Mill Valley',
+                 state: 'CA',
+                 zip: '94123',
+                 event_type: 'Cycling',
+                 distance: '135 mi'
+                 )
+ fabian.save   
+ 
+ 
+ 
