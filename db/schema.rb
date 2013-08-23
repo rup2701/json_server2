@@ -57,8 +57,8 @@ ActiveRecord::Schema.define(version: 20130731011221) do
     t.integer  "num_updates"
     t.boolean  "significant_update"
     t.decimal  "battery_lvl"
-    t.datetime "created_at",         null: false
-    t.datetime "updated_at",         null: false
+    t.datetime "created_at"
+    t.datetime "updated_at"
     t.datetime "timestamp"
   end
 
@@ -66,8 +66,10 @@ ActiveRecord::Schema.define(version: 20130731011221) do
     t.string   "first_name"
     t.string   "last_name"
     t.string   "email"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
+    t.datetime "created_at"
+    t.datetime "updated_at"
   end
+
+  add_index "users", ["email"], name: "index_users_on_email", unique: true, using: :btree
 
 end

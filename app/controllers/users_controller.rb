@@ -38,15 +38,28 @@ class UsersController < ApplicationController
     # respond_with(@participations)
   end
 
+ 
  def create
-    @user = User.new(params[:user])
-    if @user.save
+    # @user = User.new(user_params)
+    @user = User.find_or_create_by(user_params)
+    logger.debug "#{user_params.inspect}"
+    # logger.debug "New user: #{@user.attributes.inspect}"
+    
+    # if @user.save
+      logger.debug "New user: #{@user.attributes.inspect}"
       respond_with(@user)
-    end
+    # end  
   end
+  
   
   def new
     @user = User.new
   end
+  
+  private
+    def user_params
+      params.require(:user).permit(:email, :first_name, :last_name)
+      # params.permit(user: [ :email, :first_name, :last_name ])
+    end
     
 end

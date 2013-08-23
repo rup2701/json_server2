@@ -50,7 +50,8 @@ class UserLocationsController < ApplicationController
   end
 
   def create
-    @userlocation = UserLocation.new(params[:user_location])
+    @userlocation = UserLocation.new(params[user_location_param])
+    logger.debug "#{@userlocation.attributes.inspect}"
     if @userlocation.save
       respond_with(@userlocation)
     end
@@ -68,5 +69,10 @@ class UserLocationsController < ApplicationController
     UserLocation.delete_all
     flash[:success]
   end
+  
+  private 
+    def user_location_param
+      params.permit!
+    end
 end
 
