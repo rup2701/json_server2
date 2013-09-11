@@ -1,9 +1,20 @@
 JsonServer2::Application.routes.draw do
+  get "profile/new"
+  get "profile/show"
+  get "sessions/new"
+  get "sessions/create"
+  get "sessions/failure"
   # get "user_locations/new"
   # get 'user_locations/test'
   # get 'user_locations/destroy'
   resources :user_locations
   resources :users
+  resources :sessions, only: [:new, :create, :destroy]
+  resources :profile
+  
+  match '/signup',  to: 'users#new',            via: 'get'
+  match '/signin',  to: 'sessions#new',         via: 'get'
+  match '/signout', to: 'sessions#destroy',     via: 'delete'
   
   resources :users do
     resources :events do

@@ -1,7 +1,8 @@
 source 'https://rubygems.org'
 ruby "1.9.3"
 gem 'rails', '4.0.0'
-
+gem 'bootstrap-sass', '2.3.2.0'
+gem 'bcrypt-ruby', '3.0.1'
 
 # Bundle edge Rails instead:
 # gem 'rails', :git => 'git://github.com/rails/rails.git'
@@ -13,6 +14,10 @@ end
 
 gem 'annotate'
 gem 'factory_girl'
+
+gem 'omniauth'
+gem 'koala'
+gem 'ssl_requirement'
 
 # gem 'bootstrap-sass', '2.3.2.0'
 gem 'bcrypt-ruby', '3.0.1'

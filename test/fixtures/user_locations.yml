@@ -14,8 +14,8 @@
 #  num_updates        :integer
 #  significant_update :boolean
 #  battery_lvl        :decimal(, )
-#  created_at         :datetime         not null
-#  updated_at         :datetime         not null
+#  created_at         :datetime
+#  updated_at         :datetime
 #  timestamp          :datetime
 #
 

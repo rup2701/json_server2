@@ -1,15 +1,29 @@
+# == Schema Information
+#
+# Table name: users
+#
+#  id         :integer          not null, primary key
+#  first_name :string(255)
+#  last_name  :string(255)
+#  email      :string(255)
+#  created_at :datetime
+#  updated_at :datetime
+#
+
 require 'spec_helper'
 
 describe User do 
-  before { @user = User.new(first_name: "Example", last_name: "User", email: "user@example.com")} 
-                            # password: "foobar", password_confirmation: "foobar " )}
+  before do
+     @user = User.new(first_name: "Example", last_name: "User", email: "user@example.com",
+                            password: "foobar", password_confirmation: "foobar " )
+  end
   
   subject { @user }
   
   it { should respond_to(:first_name) }
   it { should respond_to(:last_name) }
   it { should respond_to(:email) }
-  it { should respond_to(:password_digest) } # todo: add a secure password
+  it { should respond_to(:password_digest) }  
   it { should respond_to(:password) }
   it { should respond_to(:password_confirmation) }
   it { should respond_to(:authenticate) }
@@ -25,6 +39,15 @@ describe User do
     before { @user.password = @user.password_confirmation = "a" * 5 }
     it { should be_invalid }
   end
+  
+  describe "when password is not present" do
+    before do
+      @user = User.new(first_name: "Example", last_name: "User", email:"user.example.com",
+                      password: " ", password_confirmation: " ")
+    end
+    it {should_not_be_valid}
+  end
+  
   
   describe "when email format is invalid" do
     it "should be invalid" do

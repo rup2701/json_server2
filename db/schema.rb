@@ -11,10 +11,18 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20130731011221) do
+ActiveRecord::Schema.define(version: 20130831015322) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
+
+  create_table "authentications", force: true do |t|
+    t.string   "provider"
+    t.string   "uid"
+    t.integer  "user_id"
+    t.datetime "created_at"
+    t.datetime "updated_at"
+  end
 
   create_table "event_attendees", force: true do |t|
     t.integer  "event_id"
@@ -68,6 +76,9 @@ ActiveRecord::Schema.define(version: 20130731011221) do
     t.string   "email"
     t.datetime "created_at"
     t.datetime "updated_at"
+    t.string   "salt"
+    t.string   "encrypted_password"
+    t.string   "used_email_addresses"
   end
 
   add_index "users", ["email"], name: "index_users_on_email", unique: true, using: :btree

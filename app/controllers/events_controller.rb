@@ -4,14 +4,13 @@ class EventsController < ApplicationController
   before_filter :find_user
   
   def index
-
     @events = @user.events
     respond_with(@events)
   end
   
   def show
+    puts 'in show'
     @event = @user.events.find(params[:id])
-    
     respond_with(@event)
   end
   
