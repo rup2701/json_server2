@@ -31,7 +31,6 @@ class Event < ActiveRecord::Base
   has_many :event_attendees, dependent: :destroy
  
   
-  
   # def all_events
     # self.event_attendees.find_by!(user_id)
   # end

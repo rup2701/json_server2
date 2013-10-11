@@ -16,17 +16,20 @@
 
 rupesh = User.new(first_name: "Rupesh", 
            last_name: "Pandey",
-           email: "rupesh2701@yahoo.com")
+           email: "rupesh2701@yahoo.com",
+           password: "jaguar27")
 rupesh.save
            
 andy = User.new(first_name: "Andy", 
            last_name: "Philips",
-           email: "aphilips@yahoo.com")
+           email: "aphilips@yahoo.com",
+           password: "password")
 andy.save
 
 fabian = User.new(first_name: "Fabian", 
            last_name: "Cancellara",
-           email: "fabian@yahoo.com")
+           email: "fabian@yahoo.com",
+           password: "fabian")
 fabian.save
 
 rupesh.events.destroy_all

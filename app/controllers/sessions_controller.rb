@@ -1,62 +1,102 @@
 class SessionsController < ApplicationController
   respond_to :json, :html
+  # force_ssl
   
   def new
   end
 
-  def create
-    puts "Facebook auth token passed in: #{params[:facebook_auth_token]}"
-    puts "Email/password passed in:  " if (params[:email])
-
+  def create        
+    logger.debug "Session hash: #{params[:session]}"
+     
+     
     if (params[:facebook_auth_token])
-      provider = "facebook"
+      # set authentication type to 'facebook'      
+      provider = :facebook
 
-      # if facebook auth token is present then fetch the fb graph
+      # fetch the fb graph using the fb auth_token.
       @graph = Koala::Facebook::API.new(params[:facebook_auth_token])
 
-      # fetch profile for the current user
+      # fetch current user's fb profile.
       profile = @graph.get_object("me")
-      logger.debug profile['id']
-      id = profile['id']
-    elsif (params[:email])
-      provider = "email"
-      id = params[:email]
+      
+      # extract the user id to check if the user already has an account.
+      id = profile[:id]
+    elsif (params[:session][:email])
+      # set authentication type to 'email/password'.
+      provider = :email
+      
+      # extract user email from params to check if the user already has an account.
+      id = params[:session][:email]
     end
 
-    if (session[:user_id])
-      logger.debug "User is signed in"
-      # Means our user is signed in. Add the authentication to the user.
-      if (provider == "facebook")
+
+    # If a user has logged in using an RV account, and then completes the FB login flow, perform
+    # the following needs to be merged:
+    #    1. The account created by the app.
+    #    2. Information from Facebook identifying the person's facebook account.
+    if session[:user_id]
+      if (session[:auth_provider] == :email)
+        # Associate the Facebook account with the already logged-in account
         User.find(session[:user_id]).add_facebook_provider_and_id(provider, id)
-        render :json => "User signed in using facebook."
-      elsif (provider == "email")
-        User.find(session[:user_id]).add_email_provider(provider, params[:email], params[:password])
-         render :json => "User signed in using email/password."
+        
+        render json:  {status: "Facebook account info merged into your account."}
+      elsif (session[:auth_provider] == :facebook)
+        # TODO: Adding RV login info to a Facebook Login created account
+        # User.find(session[:user_id]).add_email_provider(provider, params[:session][:email], params[:session][:password])
+        
       end
     else
-      # Log him in or sign him up.
-      if (provider == "facebook")
-        logger.debug "Get FB authentication"
-        auth = Authentication.find_or_create(provider, profile)
+      # sign in or do user sign up.
+      if (provider == :facebook)
+        logger.debug "Sign in using facebook ..."
+        auth = Authentication.find_or_create_facebook_profile(profile)
         logger.debug auth
+        session[:user_id] = auth.user.id
+        session[:auth_provider] = provider
+        user = User.find(auth.user_id)
+        render  json: { uid: auth.user_id, first_name: user.first_name, last_name: user.last_name}
       else
-        auth = Authentication.find_or_create(provider, params)
+        # auth = Authentication.find_or_create_email_profile(params)
+        logger.debug "Authenticating user using email and password."
+        user = User.authenticate(params[:session][:email],
+                             params[:session][:password])
+                             
+        if user.nil?
+          # authenitcation failed
+          logger.debug "Authentication failed for #{params[:session][:email]}"
+          render json: { error: "User authentication failed." }
+        else
+          logger.debug "Successfully authenticated user with id: #{params[:session][:email]}"
+          session[:user_id] = user.id
+          session[:auth_provider] = provider
+          sign_in user
+          
+          logger.debug "User details: #{user.inspect}"
+          render  json: { uid: user.id, first_name: user.first_name, last_name: user.last_name }
+          # respond_with user
+        end
       end
 
-      # Create the session
-      session[:user_id] = auth.user.id
-      logger.debug "New session created for user with ID:  #{session[:user_id]}"
-
       # return the new or signed in user
-      respond_with(auth.user)
+      # respond_with(auth.user)
     end
   end
+
+  # def destroy
+    # session[:user_id] = nil
+    # render :json => "You've logged out."
+  # end
+
 
   def destroy
     session[:user_id] = nil
+    sign_out
+    logger.debug "Successfully logged out ..."
+    # redirect_to root_path
     render :json => "You've logged out."
+    1
   end
-
+  
   def failure
     render :json => "Sorry, but you didn't allow access to our app."
   end
