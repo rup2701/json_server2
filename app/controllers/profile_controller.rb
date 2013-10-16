@@ -2,15 +2,21 @@ class ProfileController < ApplicationController
   respond_to :json
   
   def index
-    logger.debug  "Remember token: #{session[:user_id]}"
-    respond_with(User.find(session[:user_id]))
+    if signed_in?
+      # if signed using email/password
+      respond_with(User.find(current_user.id)) 
+    elsif
+      # if signed using facebook
+      respond_with(User.find(session[:user_id]))
+    end
+    
   end
   
   def new
   end
 
   def create
-    User.find(sessions[:user_id])
+    # User.find(session[:user_id])
   end
   
   def show
