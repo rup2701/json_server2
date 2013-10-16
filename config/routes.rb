@@ -4,9 +4,7 @@ JsonServer2::Application.routes.draw do
   get "sessions/new"
   get "sessions/create"
   get "sessions/failure"
-  # get "user_locations/new"
-  # get 'user_locations/test'
-  # get 'user_locations/destroy'
+  
   resources :user_locations
   resources :users
   resources :sessions, only: [:new, :create, :destroy]

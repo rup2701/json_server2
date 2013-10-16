@@ -19,7 +19,7 @@ module SessionsHelper
   end
   
   def signed_in?
-    logger.debug "Current user: #{current_user}"
+    logger.debug " Current User: #{current_user.inspect}"
     !current_user.nil?
   end
   

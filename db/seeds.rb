@@ -36,7 +36,7 @@ rupesh.events.destroy_all
 andy.events.destroy_all
            
 rupesh = User.find(1)
-rupesh.events.build(event_title:'Mt. Tam - Alpine Dam',
+rupesh.events.create(event_title:'Mt. Tam - Alpine Dam',
                  organizer: 'Rupesh Pandey',
                  date: DateTime.parse('15th Aug 2013 09:00:00 AM'),
                  address: 'Santa Rosa City Hall',
@@ -47,7 +47,7 @@ rupesh.events.build(event_title:'Mt. Tam - Alpine Dam',
                  distance: '105 mi'
                  )
                  
-rupesh.events.build(event_title:'Marina run',
+rupesh.events.create(event_title:'Marina run',
                  organizer: 'Rupesh Pandey',
                  date: DateTime.parse('25th Aug 2013 09:00:00 AM'),
                  address: 'Marina Blvd',
@@ -69,7 +69,7 @@ rupesh_event.save
 #
          
 andy = User.find(2)        
-andy.events.build(event_title:'Pt. Reyes',
+andy.events.create(event_title:'Pt. Reyes',
                  organizer: 'Andrew Philips',
                  date: DateTime.parse('15th Aug 2013 09:00:00 AM'),
                  address: 'Sports Basement',
@@ -82,8 +82,8 @@ andy.events.build(event_title:'Pt. Reyes',
  andy.save                
  
  andys_event = andy.events.first
- andys_event.event_attendees.build(user_id: 1)
- andys_event.save
+ andys_event.event_attendees.create(user_id: 1)
+
  
  #
  # Fabian

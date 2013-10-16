@@ -21,6 +21,7 @@ class EventsController < ApplicationController
   
   private
     def find_user
+      logger.debug "Remeber token: #{cookies[:remember_token]}"
       @user = User.find(params[:user_id])
     end
 end

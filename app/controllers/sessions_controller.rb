@@ -1,4 +1,5 @@
 class SessionsController < ApplicationController
+  
   respond_to :json, :html
   # force_ssl
   
@@ -34,7 +35,7 @@ class SessionsController < ApplicationController
     # the following needs to be merged:
     #    1. The account created by the app.
     #    2. Information from Facebook identifying the person's facebook account.
-    if session[:user_id]
+    if (session[:user_id] || signed_in?)
       if (session[:auth_provider] == :email)
         # Associate the Facebook account with the already logged-in account
         User.find(session[:user_id]).add_facebook_provider_and_id(provider, id)
@@ -51,9 +52,10 @@ class SessionsController < ApplicationController
         logger.debug "Sign in using facebook ..."
         auth = Authentication.find_or_create_facebook_profile(profile)
         logger.debug auth
-        session[:user_id] = auth.user.id
-        session[:auth_provider] = provider
+        
         user = User.find(auth.user_id)
+        session[:user_id] = user.id
+        session[:auth_provider] = provider
         render  json: { uid: auth.user_id, first_name: user.first_name, last_name: user.last_name}
       else
         # auth = Authentication.find_or_create_email_profile(params)
@@ -62,18 +64,18 @@ class SessionsController < ApplicationController
                              params[:session][:password])
                              
         if user.nil?
-          # authenitcation failed
+          # authentication failed
           logger.debug "Authentication failed for #{params[:session][:email]}"
           render json: { error: "User authentication failed." }
         else
           logger.debug "Successfully authenticated user with id: #{params[:session][:email]}"
-          session[:user_id] = user.id
+          # session[:user_id] = user.id
           session[:auth_provider] = provider
           sign_in user
           
           logger.debug "User details: #{user.inspect}"
           render  json: { uid: user.id, first_name: user.first_name, last_name: user.last_name }
-          # respond_with user
+          
         end
       end
 
