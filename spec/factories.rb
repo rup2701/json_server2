@@ -1,7 +1,9 @@
 FactoryGirl.define do
   factory :user do
-    first_name "Rupesh"
-    last_name  "Pandey"
-    email       "rupesh@example.com"
+    first_name "Example"
+    last_name  "User"
+    email       "user@example.com"
+    password   "foobar"
   end
 end
+

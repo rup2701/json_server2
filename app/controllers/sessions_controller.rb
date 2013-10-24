@@ -75,7 +75,6 @@ class SessionsController < ApplicationController
           
           logger.debug "User details: #{user.inspect}"
           render  json: { uid: user.id, first_name: user.first_name, last_name: user.last_name }
-          
         end
       end
 

@@ -19,14 +19,14 @@ class User < ActiveRecord::Base
   include ActiveModel::ForbiddenAttributesProtection
 
   attr_accessor :password
+  # before_save { self.email = email.downcase }
+  
   before_save :encrypt_password, unless: :facebook_user? 
   
   # attribute to signal the model to bypass password validation and 
   # encryption when a user signs up using facebook.
   attr_accessor :sign_up_with_facebook
   
-  
-   
   validates :first_name, presence: true
   validates :last_name, presence: true
   validates :password, presence: true,
@@ -35,7 +35,8 @@ class User < ActiveRecord::Base
                        unless: :facebook_user?
    
   VALID_EMAIL_REGEX = /\A[\w+\-.]+@[a-z\d\-.]+\.[a-z]+\z/i
-  validates :email, presence: true, format: { with: VALID_EMAIL_REGEX },
+  validates :email, presence: true, 
+                    format: { with: VALID_EMAIL_REGEX },
                     uniqueness: { case_sensitive: false }
                      
   has_many :events, dependent: :destroy
@@ -92,20 +93,19 @@ class User < ActiveRecord::Base
     self.encrypted_password == encrypt(submitted_password)
   end
 
-  
-  private
-  
-  def facebook_user?
-    sign_up_with_facebook
-  end
-  
-   def self.authenticate(email, submitted_password)
+
+  def self.authenticate(email, submitted_password)
     user = find_by_email(email)
     return nil if user.nil?
     return user if user.has_password?(submitted_password)
   end
-  
-  
+    
+  private
+   
+  def facebook_user?
+    sign_up_with_facebook
+  end
+   
   def encrypt_password
     self.salt = make_salt unless has_password?(password)
     self.encrypted_password = encrypt(password)

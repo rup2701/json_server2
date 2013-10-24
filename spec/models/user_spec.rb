@@ -17,8 +17,10 @@ require 'spec_helper'
 
 describe User do 
   before do
-     @user = User.new(first_name: "Example", last_name: "User", email: "user@example.com",
-                            password: "foobar", password_confirmation: "foobar " )
+     @user = User.new(first_name: "Example", 
+                      last_name: "User",
+                      email: "user@example.com",
+                      password: "foobar")
   end
   
   subject { @user }
@@ -26,32 +28,52 @@ describe User do
   it { should respond_to(:first_name) }
   it { should respond_to(:last_name) }
   it { should respond_to(:email) }
-  it { should respond_to(:password_digest) }  
-  it { should respond_to(:password) }
-  it { should respond_to(:password_confirmation) }
-  it { should respond_to(:authenticate) }
-
+  it { should respond_to(:password) } 
+  it { should_not respond_to(:used_email_addresses) }
+  
   it { should respond_to(:events) }
+    
+  describe "should have an encrypted password attribute" do
+    it { should respond_to(:encrypted_password) }
+  end
+  
+  describe "should set the encrypted password" do
+    it { expect(:encrypted_password).not_to be_blank }
+  end
+  
+  describe "should have a salt attribute" do
+    it { should respond_to(:salt) }
+  end
 
-
-#    verify the subject is valid
+  #verify the subject is valid
   it { should be_valid }
   
-  
-  describe "with a password that's too short" do
-    before { @user.password = @user.password_confirmation = "a" * 5 }
-    it { should be_invalid }
+  describe "when first name is not present" do
+    before { @user.first_name = " " }
+    it { should_not be_valid }
   end
-  
+
+  describe "when last name is not present" do
+    before { @user.last_name = " " }
+    it { should_not be_valid }
+  end
+
+  describe "when email is not present" do
+    before { @user.email = " " }
+    it { should_not be_valid }
+  end
+
   describe "when password is not present" do
-    before do
-      @user = User.new(first_name: "Example", last_name: "User", email:"user.example.com",
-                      password: " ", password_confirmation: " ")
-    end
-    it {should_not_be_valid}
+    before { @user.password = " " }
+    it { should_not be_valid }
   end
-  
-  
+
+
+  describe "with a password that's too short" do
+    before { @user.password =  "a" * 5 }
+    it { should_not be_valid }
+  end
+    
   describe "when email format is invalid" do
     it "should be invalid" do
       addresses = %w[user@foo,com user_at_foo.org example.user@foo.
@@ -73,16 +95,30 @@ describe User do
     end
   end
   
-  describe "with valid password" do
-    it { should eq found_user.authenticate(@user.password) }
+  describe "when email address is already taken" do
+    before do
+      user_with_same_email = @user.dup
+      user_with_same_email.email = @user.email.upcase # test for case-insensitivity 
+      user_with_same_email.save
+    end
+    it { should_not be_valid }
   end
-
-  describe "with invalid password" do
-    let(:user_for_invalid_password) { found_user.authenticate("invalid") }
-
-    it { should_not eq user_for_invalid_password }
-    specify { expect(user_for_invalid_password).to be_false }
+   
+   
+  describe "return value of authenticate method" do
+    before { @user.save }
+    
+    describe "with valid password" do
+      it { should eq User.authenticate(@user.email, @user.password) }
+    end
+    
+    describe "with invalid password" do
+      it { should_not eq User.authenticate(@user.email, "invalid_password") }  
+    end
+    
+    describe "with invalid email" do 
+      it { should_not eq User.authenticate("invalid email", @user.password)  }
+    end  
   end
-  
   
 end

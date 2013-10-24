@@ -44,7 +44,7 @@ rupesh.events.create(event_title:'Mt. Tam - Alpine Dam',
                  state: 'CA',
                  zip: '95030',
                  event_type: 'Cycling',
-                 distance: '105 mi'
+                 distance: '105'
                  )
                  
 rupesh.events.create(event_title:'Marina run',
@@ -55,7 +55,7 @@ rupesh.events.create(event_title:'Marina run',
                  state: 'CA',
                  zip: '94123',
                  event_type: 'Run',
-                 distance: '5 mi'
+                 distance: '5'
                  )
 rupesh.save    
         
@@ -77,7 +77,7 @@ andy.events.create(event_title:'Pt. Reyes',
                  state: 'CA',
                  zip: '94123',
                  event_type: 'Cycling',
-                 distance: '75 mi'
+                 distance: '75'
                  )
  andy.save                
  

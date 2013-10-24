@@ -13,7 +13,7 @@ group :development, :test do
 end
 
 gem 'annotate'
-gem 'factory_girl'
+
 
 gem 'omniauth'
 gem 'koala'
@@ -46,7 +46,7 @@ gem 'jbuilder', '1.0.2'
 
 group :test do
   # Pretty printed test output
-  gem 'factory_girl_rails'
+  gem 'factory_girl_rails', '4.2.1'
 end
 
 
