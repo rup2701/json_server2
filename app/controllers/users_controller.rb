@@ -3,32 +3,24 @@ class UsersController < ApplicationController
   
   # index
   def index
-    # @user = User.find(params[:id])
-    @users = User.find_by_sql("select * from users where id != '1'")
-
-    @all_the_events = Array.new
-
-    @users.each do |user|
-      @events = user.events
-      @all_the_events.concat(@events)
-    end
-    logger.debug "Array of events: #{@all_the_events.inspect}"
-    respond_with(@all_the_events)
+    @user = User.find(:all)
+    # @users = User.find_by_sql("select * from users where id != '1'")
+# 
+    # @all_the_events = Array.new
+# 
+    # @users.each do |user|
+      # @events = user.events
+      # @all_the_events.concat(@events)
+    # end
+    # logger.debug "Array of events: #{@all_the_events.inspect}"
+    # respond_with(@all_the_events)
   end
 
   def show
     @user = User.find(params[:id])
-    @events = @user.all_events  
-    respond_with(@events) 
+    # @events = @user.all_events  
+    # respond_with(@events) 
   end
-
-  # def create
-    # @user = User.find_or_create_by(user_params)
-    # logger.debug "#{user_params.inspect}"
-    # logger.debug "New user: #{@user.attributes.inspect}"
-# 
-    # respond_with(@user)
-  # end
 
   def create
     @user = User.new(user_params)

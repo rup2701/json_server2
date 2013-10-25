@@ -4,11 +4,13 @@ class EventAttendeesController < ApplicationController
   before_filter :find_event, :find_user
   
   def index
-    puts @event.id
-    puts @user.id
+    @users = []
+    @eventattendees = @event.event_attendees
+    @eventattendees.each do |eventattendee|
+      @users << eventattendee.user
+    end
     
-    @events = EventAttendee.all
-    respond_with(@events)
+    respond_with(@users)
   end
   
   def destroy
@@ -19,7 +21,7 @@ class EventAttendeesController < ApplicationController
   end
   
   def create
-    @eventattendee = @event.event_attendees.build(user_id: 1)
+    @eventattendee = @event.event_attendees.create(user_id: @user.id)
     if @eventattendee.save
       respond_with(@eventattendee)
     end
@@ -31,10 +33,9 @@ class EventAttendeesController < ApplicationController
     end
     
     def find_user
-      @user = User.find(params[:user_id])
+      @user = User.find(session[:user_id])
+      logger.debug "<Event_Attendees> User found: #{@user.inspect}"
     end
    
-   def to_json
-     
-   end
+   
 end

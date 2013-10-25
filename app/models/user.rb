@@ -46,8 +46,8 @@ class User < ActiveRecord::Base
   has_many :participations, through: :event_attendees, source: :event
   has_many :authentications
   
-  # all_events: return all events that a user owns and all events that
-  # a user is a partcipants.
+  # all_events: return all events that a user owns and all events where
+  # a user is a participant.
   def all_events
     self.events + self.participations
   end  

@@ -4,18 +4,38 @@ class EventsController < ApplicationController
   before_filter :find_user
   
   def index
-    @events = @user.events
+    @events = @user.all_events
+    logger.debug "Fetching all the events for user with id: #{@user.id} #{@events.inspect}."
     respond_with(@events)
   end
   
   def create
+    
+    # get the email list for attendees for this event.
+    attendees = params[:attendees_email_list]
+    attendees.each do |email|
+      logger.debug email
+    end     
+    
     @event = @user.events.create(new_event_params)
     if @event.save
       logger.debug "New event created: #{@event.inspect}"
-      respond_with(@event)
+      
     else
       render json: {error: "Could not create a new event. "}
     end
+    
+     # get the email list for attendees for this event.
+    attendees = params[:attendees_email_list]
+    attendees.each do |email|
+      
+      @attendee_to_add = User.find_by(email: email)
+      attendee = @event.event_attendees.create(user_id: @attendee_to_add.id)
+      logger.debug "Added attendee #{attendee.inspect} with #{email} to the event."
+    end     
+    
+    respond_with(@event)
+    
   end
   
   def show
@@ -27,12 +47,14 @@ class EventsController < ApplicationController
   def destroy
     @event = @user.events.find(params[:id])
     @event.destroy
+    render json: { sucess: "Event with #{params[:id]} deleted"}
   end
   
   private
     def find_user
       # logger.debug "Remember token: #{cookies[:remember_token]}"
-      @user = User.find(session[:user_id])
+      # @user = User.find(session[:user_id]) 
+      @user = User.find(params[:user_id]) 
       logger.debug "Found user: #{@user.inspect}"
     end
     
