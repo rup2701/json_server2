@@ -10,29 +10,28 @@ class EventsController < ApplicationController
   end
   
   def create
-    
-    # get the email list for attendees for this event.
-    attendees = params[:attendees_email_list]
-    attendees.each do |email|
-      logger.debug email
-    end     
-    
+        
     @event = @user.events.create(new_event_params)
     if @event.save
-      logger.debug "New event created: #{@event.inspect}"
-      
+      logger.debug "New event created: #{@event.inspect}"  
     else
       render json: {error: "Could not create a new event. "}
     end
     
      # get the email list for attendees for this event.
+
     attendees = params[:attendees_email_list]
-    attendees.each do |email|
-      
-      @attendee_to_add = User.find_by(email: email)
-      attendee = @event.event_attendees.create(user_id: @attendee_to_add.id)
-      logger.debug "Added attendee #{attendee.inspect} with #{email} to the event."
-    end     
+    if attendees.nil? == false 
+      attendees.each do |email|
+        @attendee_to_add = User.find_by(email: email)
+        if @attendee_to_add.nil? == false   
+          attendee = @event.event_attendees.create(user_id: @attendee_to_add.id)
+          logger.debug "Added attendee #{attendee.inspect} with #{email} to the event."
+        else
+          logger.debug "Attendee with email: #{email} not found."
+        end
+      end 
+    end    
     
     respond_with(@event)
     
