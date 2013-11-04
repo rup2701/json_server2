@@ -1,7 +1,7 @@
 class UserLocationsController < ApplicationController
   # so that respond_with knows which formats are
   # allowed in each of the individual actions
-  respond_to :html, :json
+  respond_to  :json, :html
   
   def index
     # Issue #2 - github.
@@ -50,8 +50,8 @@ class UserLocationsController < ApplicationController
   end
 
   def create
-    @userlocation = UserLocation.new(params[user_location_param])
-    logger.debug "#{@userlocation.attributes.inspect}"
+    @userlocation = UserLocation.new(user_location_param)
+    logger.debug "Created location: #{@userlocation.inspect}"
     if @userlocation.save
       respond_with(@userlocation)
     end
@@ -72,7 +72,7 @@ class UserLocationsController < ApplicationController
   
   private 
     def user_location_param
-      params.permit!
+      params.require(:user_location).permit(:uid, :note, :lat, :lng, :created_at, :accuracy, :speed, :altitude, :heading, :num_updates, :significant_update, :battery_lvl, :timestamp)
     end
 end
 
