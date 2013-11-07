@@ -4,13 +4,18 @@ class EventsController < ApplicationController
   before_filter :find_user
   
   def index
-    @events = @user.all_events
-    logger.debug "Fetching all the events for user with id: #{@user.id} #{@events.inspect}."
+   
+    if (params[:search].eql? "all")
+      @events = Event.public_events
+      logger.debug "Fetching all public events"
+    else
+      @events =  @user.events +  @user.participations 
+      logger.debug "Fetching all the events and participations for user with id: #{@user.id} #{@events.inspect}."
+    end
     respond_with(@events)
   end
   
   def create
-        
     @event = @user.events.create(new_event_params)
     if @event.save
       logger.debug "New event created: #{@event.inspect}"  
@@ -58,6 +63,6 @@ class EventsController < ApplicationController
     end
     
     def new_event_params
-      params.require(:new_event_params).permit(:user_id, :event_title, :date, :organizer, :address, :city, :state, :zip, :event_type, :distance)
+      params.require(:new_event_params).permit(:user_id, :event_title, :date, :organizer, :category, :address, :city, :state, :zip, :event_type, :distance)
     end
 end

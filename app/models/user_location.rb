@@ -17,10 +17,10 @@
 #  created_at         :datetime
 #  updated_at         :datetime
 #  timestamp          :datetime
+#  event_id           :integer
 #
 
 class UserLocation < ActiveRecord::Base
   include ActiveModel::ForbiddenAttributesProtection
-  # attr_accessible :lat, :lng, :note, :uid, :accuracy, :speed, :altitude, :heading, :num_updates, :significant_update, :battery_lvl, :timestamp
   
 end

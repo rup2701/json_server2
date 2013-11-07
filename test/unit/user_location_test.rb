@@ -17,6 +17,7 @@
 #  created_at         :datetime
 #  updated_at         :datetime
 #  timestamp          :datetime
+#  event_id           :integer
 #
 
 require 'test_helper'

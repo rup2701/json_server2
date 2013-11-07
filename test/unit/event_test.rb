@@ -12,10 +12,10 @@
 #  state       :string(255)
 #  zip         :string(255)
 #  event_type  :string(255)
-#  group       :boolean
 #  distance    :string(255)
 #  created_at  :datetime
 #  updated_at  :datetime
+#  category    :integer
 #
 
 require 'test_helper'

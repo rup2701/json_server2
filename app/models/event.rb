@@ -12,10 +12,10 @@
 #  state       :string(255)
 #  zip         :string(255)
 #  event_type  :string(255)
-#  group       :boolean
 #  distance    :string(255)
 #  created_at  :datetime
 #  updated_at  :datetime
+#  category    :integer
 #
 
 # attr_accessible removed, refer documentation 
@@ -23,7 +23,6 @@
 #
 class Event < ActiveRecord::Base
   include ActiveModel::ForbiddenAttributesProtection 
-  # attr_accessible :address, :city, :date, :event_title, :distance, :event_type, :group, :organizer, :state, :zip
   
   belongs_to :user
   validates :user_id, presence: true
@@ -31,10 +30,16 @@ class Event < ActiveRecord::Base
   has_many :event_attendees, dependent: :destroy
  
   
-  # def all_events
-    # self.event_attendees.find_by!(user_id)
-  # end
-#   
+  def self.public_events
+    with_scope(find: {conditions: ["category=? AND user_id != ?", 1, 1] }) do
+      all
+    end
+  end
+  
+  def fetch_participations
+    EventAttendees.all
+  end
+  
   def destroy_participation!(user)
     self.event_attendees.find_by!(user_id: user.id).destroy
   end
@@ -44,3 +49,4 @@ class Event < ActiveRecord::Base
   end
  
 end
+

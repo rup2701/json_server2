@@ -3,7 +3,8 @@ class UsersController < ApplicationController
   
   # index
   def index
-    @user = User.find(:all)
+    @users = User.all
+    respond_with(@users)
     # @users = User.find_by_sql("select * from users where id != '1'")
 # 
     # @all_the_events = Array.new

@@ -11,7 +11,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20130831015322) do
+ActiveRecord::Schema.define(version: 20131107021952) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -45,13 +45,21 @@ ActiveRecord::Schema.define(version: 20130831015322) do
     t.string   "state"
     t.string   "zip"
     t.string   "event_type"
-    t.boolean  "group"
     t.string   "distance"
     t.datetime "created_at"
     t.datetime "updated_at"
+    t.integer  "category"
   end
 
   add_index "events", ["user_id", "date"], name: "index_events_on_user_id_and_date", using: :btree
+
+  create_table "profiles", force: true do |t|
+    t.string   "first_name"
+    t.string   "last_name"
+    t.integer  "phone_mobile"
+    t.datetime "created_at"
+    t.datetime "updated_at"
+  end
 
   create_table "user_locations", force: true do |t|
     t.string   "uid"
@@ -68,6 +76,7 @@ ActiveRecord::Schema.define(version: 20130831015322) do
     t.datetime "created_at"
     t.datetime "updated_at"
     t.datetime "timestamp"
+    t.integer  "event_id"
   end
 
   create_table "users", force: true do |t|
