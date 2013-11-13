@@ -37,7 +37,7 @@ class SessionsController < ApplicationController
         # Associate the Facebook account with the already logged-in account
         User.find(session[:user_id]).add_facebook_provider_and_id(provider, id)
 
-        render json:  {status: "Facebook account info merged into your account."}
+        # render json:  {status: "Facebook account info merged into your account."}
       elsif (session[:auth_provider] == :facebook)
       # TODO: Adding RV login info to a Facebook Login created account
       # User.find(session[:user_id]).add_email_provider(provider, params[:session][:email], params[:session][:password])
@@ -94,7 +94,7 @@ class SessionsController < ApplicationController
   end
 
   def failure
-    render :json => "Sorry, but you didn't allow access to our app."
+    render json: { failure: "Sorry, but you didn't allow access to our app." }
   end
 
 end
