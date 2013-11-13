@@ -29,9 +29,9 @@ class Event < ActiveRecord::Base
   
   has_many :event_attendees, dependent: :destroy
  
-  
-  def self.public_events
-    with_scope(find: {conditions: ["category=? AND user_id != ?", 1, 1] }) do
+  # find all the public events for this session user.
+  def self.public_events(*args)
+    with_scope(find: {conditions: ["category=? AND user_id != ?", 1, *args[0]] }) do
       all
     end
   end

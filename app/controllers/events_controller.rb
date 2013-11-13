@@ -5,7 +5,7 @@ class EventsController < ApplicationController
   def index
 
     if (params[:search].eql? "all")
-      @events = Event.public_events
+      @events = Event.public_events(session[:user_id])
       logger.debug "Fetching all public events"
     else
       @events =  @user.events +  @user.participations
