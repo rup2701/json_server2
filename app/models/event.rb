@@ -31,7 +31,7 @@ class Event < ActiveRecord::Base
  
   # validations
   validates :user_id, presence: true 
-  validates_presence_of :address, :city, :state, :zip
+  validates :address, :city, :state, :zip, presence: true
   
   # callbacks
   # before_save :geolocate
