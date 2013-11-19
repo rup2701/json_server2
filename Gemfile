@@ -12,16 +12,15 @@ group :development, :test do
   gem 'rspec-rails' 
 end
 
-gem 'annotate'
-
-
+# security gems
 gem 'omniauth'
 gem 'koala'
 gem 'ssl_requirement'
-
-# gem 'bootstrap-sass', '2.3.2.0'
 gem 'bcrypt-ruby', '3.0.1'
 
+gem 'geokit'
+
+gem 'annotate'
 gem 'sass-rails', '4.0.0'
 gem 'uglifier', '2.1.1'
 gem 'coffee-rails', '4.0.0'
@@ -48,8 +47,6 @@ group :test do
   # Pretty printed test output
   gem 'factory_girl_rails', '4.2.1'
 end
-
-
 
 group :production do
   gem 'pg'
